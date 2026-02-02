@@ -72,7 +72,6 @@ function obterSchema(tipoValidacao: TipoValidacao): z.ZodString | null {
   }
 
   return null;
-  tituloForm;
 }
 
 const useForm = (tipoValidacao: TipoValidacao): UseFormRetorno => {

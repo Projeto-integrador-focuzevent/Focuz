@@ -1,4 +1,4 @@
-// services/geocoding.ts
+
 import axios from "axios";
 
 import type { Coordenadas } from "@/@types/geo";

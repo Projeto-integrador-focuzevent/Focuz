@@ -80,7 +80,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={dataApp.navMain} />
-        {/* <NavDocuments items={data.documents} /> */}
 
         {login && (
           <NavSecondary items={dataApp.navSecondary} className="mt-auto" />

@@ -1,12 +1,4 @@
-import {
-  Calendar,
-  DollarSign,
-  ListFilterPlus,
-  MapPin,
-  Search,
-  Tag,
-  X,
-} from "lucide-react";
+import { ListFilterPlus, Search, X } from "lucide-react";
 import React from "react";
 
 import type { CidadeEstado } from "@/@types/cidades";
@@ -100,13 +92,13 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
       futuro: "Próximos",
       passado: "Encerrados",
       agora: "Acontecendo agora",
+      agoraFuturo: "Agora e Próximos",
     };
     return labels[status] || "Todos";
   };
 
   return (
     <div className="w-full space-y-6">
-      {/* Barra de Pesquisa e Filtros */}
       <div className="sm:flex-row sm:items-center flex flex-col items-start justify-between gap-3">
         <div className="sm:w-80 relative w-full">
           <Search className="left-3 top-1/2 text-muted-foreground absolute w-4 h-4 -translate-y-1/2" />
@@ -128,7 +120,6 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
         </Button>
       </div>
 
-      {/* Chips de Filtros Ativos */}
       <div className="h-5">
         {(statusEvento !== "todos" ||
           eventoPago ||
@@ -191,7 +182,6 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
         )}
       </div>
 
-      {/* Sheet de Filtros */}
       <Sheet open={abrirFiltro} onOpenChange={setAbriFiltro}>
         <SheetContent className="sm:max-w-md w-full p-2">
           <SheetHeader className="p-0">
@@ -204,7 +194,6 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
           <Separator className="my-1 mb-3" />
 
           <div className="flex flex-col h-full space-y-6">
-            {/* Status do Evento */}
             <div className="space-y-3">
               <Label className="text-base font-medium">Status do Evento</Label>
               <Select
@@ -225,7 +214,6 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
               </Select>
             </div>
 
-            {/* Evento Pago */}
             <div className="space-y-3">
               <Label className="text-base font-medium">Tipo de Evento</Label>
               <div className="flex items-center justify-between p-4 border rounded-lg">
@@ -296,7 +284,6 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
                 </div>
               </div>
             </div>
-            {/* Botões de Ação */}
             <div className="flex gap-2 pt-4 mt-auto">
               <Button
                 variant="outline"
@@ -318,7 +305,6 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
         </SheetContent>
       </Sheet>
 
-      {/* Feed de Eventos */}
       <div className="space-y-4">
         <Feed eventos={data} loading={loading} />
         {loading && (

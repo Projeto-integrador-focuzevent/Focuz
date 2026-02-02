@@ -73,9 +73,7 @@ interface ValoresIniciais {
 export function PaginaEditarEvento() {
   const navigate = useNavigate();
   const { eventoId } = useParams();
-  const { data } = useUsuario();
 
-  // Estados do formulário
   const [local, setLocal] = React.useState<Coordenadas | undefined>();
   const [enderecoTexto, setEnderecoTexto] = React.useState<string | null>(null);
   const [cidade, setCidade] = React.useState<CidadeEstado | null>(null);
@@ -96,7 +94,6 @@ export function PaginaEditarEvento() {
     React.useState<ValoresIniciais | null>(null);
   const [atualizou, setAtualizou] = React.useState(false);
 
-  // Hooks
   const tituloForm = useForm("obrigatorio");
   const descricaoForm = useForm("obrigatorio");
   const telefoneForm = useForm("telefone");
@@ -115,7 +112,7 @@ export function PaginaEditarEvento() {
   });
 
   const carregarDadosEvento = React.useEffectEvent(() => {
-    if (!evento || valoresIniciais) return; // Só carrega uma vez
+    if (!evento || valoresIniciais) return;
 
     const valores: ValoresIniciais = {
       titulo: evento.titulo || "",
@@ -134,7 +131,6 @@ export function PaginaEditarEvento() {
       bannerUrl: evento.banner_evento_url || null,
     };
 
-    // Preencher formulário com dados do evento
     tituloForm.setValue(valores.titulo);
     descricaoForm.setValue(valores.descricao);
     setPago(valores.isEventoPago);
@@ -154,15 +150,6 @@ export function PaginaEditarEvento() {
       });
     }
 
-    if (valores.latitude && valores.longitude) {
-      const coords = {
-        latitude: valores.latitude,
-        longitude: valores.longitude,
-      };
-      setLocal(coords);
-      setCoordenadas(coords);
-    }
-
     if (valores.dataHoraInicio) {
       setDataHoraSelecionadaInicio(new Date(valores.dataHoraInicio));
     }
@@ -178,41 +165,39 @@ export function PaginaEditarEvento() {
       });
     }
 
-    // Armazena valores iniciais para comparação
     setValoresIniciais(valores);
   });
 
   React.useEffect(() => {
     carregarDadosEvento();
+    setAtualizou(false);
   }, [evento]);
 
-  // Buscar endereço por coordenadas
   React.useEffect(() => {
     if (!local) return;
+    setAtualizou(true);
     buscarEnderecoPorCoordenadas(local.latitude, local.longitude)
       .then((endereco) => setEnderecoTexto(endereco.enderecoCompleto ?? null))
       .catch(() => setEnderecoTexto(null));
   }, [local]);
 
-  // Buscar coordenadas da cidade
   React.useEffect(() => {
     if (!cidade) return;
+    setCidadeId(cidade.id);
+    setLocal(undefined);
+    setEnderecoTexto(null);
     buscarCoordenadasCidade(cidade.nome, cidade.estado.nome).then((res) => {
       setCoordenadas(res ?? null);
     });
   }, [cidade]);
 
-  // ✅ AQUI É O QUE DESBLOQUEIA O BOTÃO:
-  // - recalcula se "tem alteração" comparando com valores iniciais
-  // - limpa errorValidar assim que o usuário mexer em algo
   React.useEffect(() => {
     if (!valoresIniciais) return;
 
-    // limpa erro de validação quando o usuário muda algo
     if (errorValidar) setErrorValidar("");
 
     const mudou =
-      (imagem?.arquivo instanceof File) ||
+      imagem?.arquivo instanceof File ||
       tituloForm.value.trim() !== valoresIniciais.titulo ||
       descricaoForm.value.trim() !== valoresIniciais.descricao ||
       pago !== valoresIniciais.isEventoPago ||
@@ -247,7 +232,6 @@ export function PaginaEditarEvento() {
     instagram.value,
   ]);
 
-  // Validar campos obrigatórios
   const validarCamposObrigatorios = (): boolean => {
     const erros: string[] = [];
 
@@ -283,23 +267,16 @@ export function PaginaEditarEvento() {
       setErrorValidar("Data de término é obrigatória");
     }
 
-    if (!coordenadas) {
-      erros.push("Localização é obrigatória");
-      setErrorValidar("Localização é obrigatória");
-    }
-
     return erros.length === 0;
   };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
-    // Validar campos obrigatórios
     if (!validarCamposObrigatorios()) {
       return;
     }
 
-    // Validar campos de contato (se preenchidos, devem ser válidos)
     if (telefoneForm.value && telefoneForm.error) {
       telefoneForm.validate();
       return;
@@ -319,7 +296,6 @@ export function PaginaEditarEvento() {
 
     const formData = new FormData();
 
-    // Adicionar apenas campos alterados
     if (imagem?.arquivo instanceof File) {
       formData.append("atualizar_banner_evento", imagem.arquivo);
     }
@@ -350,11 +326,11 @@ export function PaginaEditarEvento() {
       formData.append("dataHoraFim", dataHoraSelecionadaFim!.toISOString());
     }
 
-    if (coordenadas?.latitude !== valoresIniciais.latitude) {
+    if (coordenadas?.latitude) {
       formData.append("latitude", coordenadas!.latitude.toString());
     }
 
-    if (coordenadas?.longitude !== valoresIniciais.longitude) {
+    if (coordenadas?.longitude) {
       formData.append("longitude", coordenadas!.longitude.toString());
     }
 
@@ -366,7 +342,6 @@ export function PaginaEditarEvento() {
       formData.append("cidadeId", cidadeId);
     }
 
-    // Campos de contato: só envia se alterados
     if (telefoneForm.value !== valoresIniciais.telefone) {
       formData.append("telefone", telefoneForm.value.trim());
     }
@@ -381,12 +356,14 @@ export function PaginaEditarEvento() {
 
     const error = await editarEventoFetch(formData, eventoId || "");
 
-    console.log(error)
+    console.log(error);
 
     if (!error) {
       navigate(`/eventos/${eventoId}`);
     }
   };
+
+  console.log("atualizou?: ", atualizou);
 
   if (loadingEvento || !evento) return <Loading />;
 
@@ -495,7 +472,11 @@ export function PaginaEditarEvento() {
 
             <div className="space-y-2">
               <Label htmlFor="instagram" className="flex items-center gap-2">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z" />
                 </svg>
                 Instagram
@@ -518,12 +499,17 @@ export function PaginaEditarEvento() {
         <Card>
           <CardHeader>
             <CardTitle>Localização do Evento</CardTitle>
-            <CardDescription>Selecione onde o evento acontecerá</CardDescription>
+            <CardDescription>
+              Selecione onde o evento acontecerá <br />
+              Caso você não selecione um novo endereço, o endereço atual
+              continuará sendo usado.
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <CardDescription>
-                cidade: {evento.cidade.nome} , estado: {evento.cidade.estado.nome}
+                cidade: {evento.cidade.nome} , estado:{" "}
+                {evento.cidade.estado.nome}
               </CardDescription>
               <Label>
                 Cidade e Estado <span className="text-destructive">*</span>
@@ -566,10 +552,7 @@ export function PaginaEditarEvento() {
                   </Button>
                 </div>
                 <MapaEvento
-                  centro={{
-                    latitude: coordenadas.latitude,
-                    longitude: coordenadas.longitude,
-                  }}
+                  centro={coordenadas}
                   valor={local}
                   aoSelecionar={setLocal}
                   estado={cidade.estado.nome}

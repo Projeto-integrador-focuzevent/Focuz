@@ -1,4 +1,3 @@
-// components/mapas/MapaEvento.tsx
 import "leaflet/dist/leaflet.css";
 
 import { MapPin } from "lucide-react";
@@ -22,9 +21,6 @@ import { buscarEnderecoPorCoordenadas } from "@/services/reverseGeocoding";
 
 import { CentralizarMapa } from "./centralizar-mapa";
 
-// =====================
-// Tipos
-// =====================
 type Props = {
   centro: Coordenadas;
   valor?: Coordenadas;
@@ -33,9 +29,6 @@ type Props = {
   cidade: string;
 };
 
-// =====================
-// Captura clique no mapa
-// =====================
 function CapturarClique({
   aoSelecionar,
 }: {
@@ -53,7 +46,6 @@ function CapturarClique({
   return null;
 }
 
-// =====================
 export function MapaEvento({
   centro,
   valor,
@@ -66,7 +58,6 @@ export function MapaEvento({
   const [aberto, setAberto] = React.useState(false);
   const [enderecoTexto, setEnderecoTexto] = React.useState<string | null>(null);
 
-  // Sincroniza quando vem valor externo (ex: editar evento)
   React.useEffect(() => {
     setPosicao(valor);
   }, [valor]);
@@ -133,7 +124,6 @@ export function MapaEvento({
         </DialogHeader>
 
         <div className="md:gap-4 md:px-6 md:pb-6 flex flex-col flex-1 gap-3 px-4 pb-4 overflow-hidden">
-          {/* Campo de Pesquisa */}
           <div className="space-y-1.5 md:space-y-2">
             <Label htmlFor="busca-endereco" className="md:text-sm text-xs">
               Pesquisar Endereço
@@ -162,7 +152,6 @@ export function MapaEvento({
             </div>
           </div>
 
-          {/* Mapa */}
           <div className="flex-1 min-h-0 overflow-hidden border rounded-lg">
             <MapContainer
               center={[centro.latitude, centro.longitude]}
@@ -187,7 +176,6 @@ export function MapaEvento({
             </MapContainer>
           </div>
 
-          {/* Informações da Localização */}
           {posicao && (
             <div className="bg-muted/50 md:p-4 p-3 border rounded-lg">
               <div className="md:flex-row flex flex-col items-start gap-3">

@@ -1,5 +1,4 @@
 import { KeyRound, Lock, Save, Trash2 } from "lucide-react";
-import React from "react";
 
 import { InputMostrarSenha } from "@/components/input-mostrar-senha";
 import {
@@ -22,8 +21,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { useUsuario } from "@/contexts/usuario-context";
 import { useAtualizarSenha } from "@/domains/usuarios/hooks/use-atualizar-senha";
+import { useDeletarUsuario } from "@/domains/usuarios/hooks/use-deletar-usuario";
 import Error from "@/helpers/error";
+import Loading from "@/helpers/loading";
 import useForm from "@/hooks/use-form";
 
 export function ConfigUsuarioConta() {
@@ -31,12 +33,17 @@ export function ConfigUsuarioConta() {
   const novaSenha = useForm("senha");
 
   const { atualizarSenha, error } = useAtualizarSenha();
+  const { deletarUsuarioFetch, loading: loadingDelete } = useDeletarUsuario();
+
+  const { login } = useUsuario();
 
   function lidarAtualizarSenha() {
     if (senhaAntiga.validate() && novaSenha.validate()) {
       atualizarSenha(senhaAntiga.value, novaSenha.value);
     }
   }
+
+  if (loadingDelete) return <Loading />;
 
   return (
     <div className=" container max-w-2xl p-0 pb-2 mt-0">
@@ -200,7 +207,16 @@ export function ConfigUsuarioConta() {
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                       <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                      <AlertDialogAction className="bg-destructive hover:bg-destructive/90">
+                      <AlertDialogAction
+                        className="bg-destructive hover:bg-destructive/90"
+                        onClick={async () => {
+                          if (login) {
+                            await deletarUsuarioFetch();
+                            localStorage.removeItem("token");
+                            window.location.reload();
+                          }
+                        }}
+                      >
                         Sim, Deletar Permanentemente
                       </AlertDialogAction>
                     </AlertDialogFooter>

@@ -90,14 +90,10 @@ export function NavUser() {
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link to={'/perfil/historico/impulsos'}>
+                <Link to={"/perfil/historico/impulsos"}>
                   <IconCreditCard />
                   Meus Impulsos
                 </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <IconNotification />
-                Notifications
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
