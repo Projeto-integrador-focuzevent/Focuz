@@ -77,11 +77,9 @@ export function MapaEvento({
   async function pesquisarEndereco() {
     if (!busca.trim()) return;
 
-    console.log(busca);
 
     const coords = await buscarCoordenadasPorTexto(busca, cidade, estado);
 
-    console.log(coords);
     if (!coords) return;
 
     setPosicao(coords);

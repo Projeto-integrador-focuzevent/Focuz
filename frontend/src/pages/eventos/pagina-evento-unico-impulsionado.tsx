@@ -1,6 +1,7 @@
 import {
   Calendar,
   Clock,
+  Eye,
   Mail,
   MapPin,
   Phone,
@@ -333,6 +334,25 @@ export function PaginaEventoUnicoImpulsionado() {
                       Nenhuma informação de contato fornecida
                     </p>
                   )}
+              </CardContent>
+            </Card>
+             <Card className="card-hover">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Eye className="text-primary w-5 h-5" />
+                  Visualizações
+                </CardTitle>
+                <CardDescription>Total de acessos ao evento</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="bg-muted/50 flex items-center justify-between p-3 border rounded-lg">
+                  <span className="text-sm font-medium">
+                    Total de visualizações
+                  </span>
+                  <span className="text-primary text-2xl font-bold">
+                    {eventoImpulsionadoUnico?.evento.acessos}
+                  </span>
+                </div>
               </CardContent>
             </Card>
           </div>

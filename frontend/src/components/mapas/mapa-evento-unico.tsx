@@ -10,7 +10,7 @@ export function MapaEventoUnico({ centro }: MapaEventoUnicoProps) {
   return (
     <MapContainer
       center={[centro.latitude, centro.longitude]}
-      zoom={20}
+      zoom={90}
       className="rounded-2xl z-0 w-full h-full"
     >
       <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />

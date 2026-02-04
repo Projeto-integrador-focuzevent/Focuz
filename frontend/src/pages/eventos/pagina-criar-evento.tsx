@@ -131,8 +131,8 @@ export function PaginaCriarEvento() {
     formData.append("isEventoPago", pago.toString());
     formData.append("dataHoraInicio", dataHoraSelecionadaInicio!.toISOString());
     formData.append("dataHoraFim", dataHoraSelecionadaFim!.toISOString());
-    formData.append("latitude", coordenadas!.latitude.toString());
-    formData.append("longitude", coordenadas!.longitude.toString());
+    formData.append("latitude", local!.latitude.toString());
+    formData.append("longitude", local!.longitude.toString());
     formData.append("categoriaEventoId", categoria);
     formData.append("cidadeId", cidade!.id);
 

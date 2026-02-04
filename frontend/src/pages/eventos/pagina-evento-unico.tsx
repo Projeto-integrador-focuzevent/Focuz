@@ -1,6 +1,7 @@
 import {
   Calendar,
   Clock,
+  Eye,
   Mail,
   MapPin,
   Phone,
@@ -76,7 +77,7 @@ export function PaginaEventoUnico() {
     <div className="max-w-7xl container px-4 py-8 mx-auto">
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3 card-hover">
+          <div className="card-hover flex items-center gap-3">
             {evento?.usuario.foto_url ? (
               <img
                 src={evento.usuario.foto_url}
@@ -105,7 +106,11 @@ export function PaginaEventoUnico() {
 
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="destructive" size="sm" disabled={evento.is_impulsonado}>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    disabled={evento.is_impulsonado}
+                  >
                     <Trash className="w-4 h-4 mr-2" />
                     <span className="sm:inline hidden">Deletar</span>
                   </Button>
@@ -136,7 +141,7 @@ export function PaginaEventoUnico() {
           )}
         </div>
 
-        <div className="h-72 md:h-96 rounded-xl relative w-full overflow-hidden shadow-lg card-hover">
+        <div className="h-72 md:h-96 rounded-xl card-hover relative w-full overflow-hidden shadow-lg">
           <img
             src={evento?.banner_evento_url}
             alt={evento?.titulo}
@@ -161,7 +166,7 @@ export function PaginaEventoUnico() {
           <div className="lg:col-span-2 space-y-6">
             <Card className="card-hover">
               <CardHeader className="min-w-0">
-                <CardTitle className="min-w-0 w-full text-2xl md:text-3xl wrap-break-word whitespace-normal ">
+                <CardTitle className="md:text-3xl wrap-break-word w-full min-w-0 text-2xl whitespace-normal">
                   {evento?.titulo}
                 </CardTitle>
                 <CardDescription className="line-clamp-1 wrap-break-word">
@@ -172,7 +177,7 @@ export function PaginaEventoUnico() {
 
               <CardContent>
                 {evento?.descricao ? (
-                  <p className="line-clamp-4 text-base leading-relaxed wrap-break-word whitespace-pre-wrap">
+                  <p className="line-clamp-4 wrap-break-word text-base leading-relaxed whitespace-pre-wrap">
                     {evento.descricao}
                   </p>
                 ) : (
@@ -319,6 +324,25 @@ export function PaginaEventoUnico() {
                       Nenhuma informação de contato fornecida
                     </p>
                   )}
+              </CardContent>
+            </Card>
+            <Card className="card-hover">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Eye className="text-primary w-5 h-5" />
+                  Visualizações
+                </CardTitle>
+                <CardDescription>Total de acessos ao evento</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="bg-muted/50 flex items-center justify-between p-3 border rounded-lg">
+                  <span className="text-sm font-medium">
+                    Total de visualizações
+                  </span>
+                  <span className="text-primary text-2xl font-bold">
+                    {evento.acessos}
+                  </span>
+                </div>
               </CardContent>
             </Card>
           </div>
